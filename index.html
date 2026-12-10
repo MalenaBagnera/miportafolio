@@ -95,6 +95,13 @@ nav {
   backdrop-filter:blur(10px);
 }
 
+.menu-toggle {
+  display:none;
+  border:none;
+  background:none;
+  cursor:pointer;
+}
+
 nav div {
   display:flex;
   gap:1.6rem;
@@ -487,17 +494,62 @@ footer {
 
   nav {
     position:relative;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:1rem;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
     padding:1rem 5vw;
   }
 
-  nav div {
-    justify-content:flex-start;
-    gap:.7rem 1rem;
-    font-size:.65rem;
+  .menu-toggle {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:35px;
+    height:35px;
+    padding:5px;
+    z-index:22;
+  }
+
+  .menu-toggle span {
+    display:block;
+    width:24px;
+    height:2px;
+    background:var(--ink);
+    transition:.3s;
+  }
+
+  nav div#menu {
+    display:none;
+    position:absolute;
+    top:100%;
+    right:5vw;
+    flex-direction:column;
+    gap:1.2rem;
+    padding:1.5rem;
+    min-width:170px;
+    background:var(--card);
+    border:1px solid var(--line);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    font-size:.75rem;
     letter-spacing:.12em;
+    z-index:21;
+  }
+
+  nav.menu-open div#menu {
+    display:flex;
+  }
+
+  nav.menu-open .menu-toggle span:nth-child(1) {
+    transform:translateY(7px) rotate(45deg);
+  }
+
+  nav.menu-open .menu-toggle span:nth-child(2) {
+    opacity:0;
+  }
+
+  nav.menu-open .menu-toggle span:nth-child(3) {
+    transform:translateY(-7px) rotate(-45deg);
   }
 
   nav > a {
@@ -514,12 +566,12 @@ footer {
   }
 
   .hero h1 {
-    left:4vw;
+    left:5vw;
     top:24%;
-    font-size:17vw;
-    white-space:normal;
-    max-width:100%;
-    overflow-wrap:anywhere;
+    font-size:clamp(2.8rem, 12vw, 4.5rem);
+    white-space:nowrap;
+    max-width:none;
+    overflow-wrap:normal;
   }
 
   .hero .photo {
@@ -613,10 +665,6 @@ footer {
 
 @media(max-width:360px) {
 
-  .hero h1 {
-    font-size:16vw;
-  }
-
   .hero .photo {
     left:61%;
     width:70vw;
@@ -650,7 +698,15 @@ footer {
 
 <nav>
   <a class="sm" href="#inicio">Malena Bagnera</a>
-  <div class="sm">
+
+  <button class="menu-toggle" aria-label="Abrir menú"
+    aria-expanded="false" aria-controls="menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="sm" id="menu">
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#medidas">Medidas</a>
     <a href="#editorial">Estudio</a>
@@ -720,7 +776,6 @@ footer {
     <dt>Calzado</dt><dd>38</dd>
     <dt>Ojos</dt><dd>Marrones</dd>
     <dt>Cabello</dt><dd>Castaño oscuro</dd>
-    
   </dl>
 
   <svg class="tape" viewBox="0 0 400 140" fill="none" stroke="currentColor" aria-hidden="true">
@@ -750,14 +805,12 @@ footer {
 <section id="pasarela">
 
   <div class="head rv">
-
     <h2 class="disp">Pasarela</h2>
 
     <div class="ctrl">
       <button id="prev" aria-label="Anterior">←</button>
       <button id="next" aria-label="Siguiente">→</button>
     </div>
-
   </div>
 
   <div class="track" id="track" data-set="pa"></div>
@@ -824,9 +877,7 @@ const FOTOS = {
     "img/pasa1.jpeg",
     "img/pasa2.jpeg",
     "img/pasa3.jpeg",
-    "img/pasa4.jpeg",
-    
-    
+    "img/pasa4.jpeg"
   ]
 
 };
@@ -1018,7 +1069,32 @@ if('IntersectionObserver' in window) {
 
 }
 
+/* MENÚ HAMBURGUESA */
+
+const nav = document.querySelector('nav');
+const menuBtn = document.querySelector('.menu-toggle');
+const menuLinks = document.querySelectorAll('#menu a');
+
+menuBtn.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('menu-open');
+
+  menuBtn.setAttribute('aria-expanded', isOpen);
+  menuBtn.setAttribute(
+    'aria-label',
+    isOpen ? 'Cerrar menú' : 'Abrir menú'
+  );
+});
+
+menuLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-label', 'Abrir menú');
+  });
+});
+
 </script>
 
 </body>
 </html>
+

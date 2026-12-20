@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Portafolio · Malena Bagnera</title>
+<title>Portfolio · Malena Bagnera</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -560,39 +560,70 @@ footer {
     padding:4rem 5vw;
   }
 
+  /* PORTADA CENTRADA EN CELULARES */
+
   .hero {
-    min-height:740px;
     min-height:85svh;
+    height:760px;
+    padding:2rem 5vw;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:1rem;
+    overflow:hidden;
   }
 
   .hero h1 {
-    left:5vw;
-    top:24%;
-    font-size:clamp(2.8rem, 12vw, 4.5rem);
+    position:relative;
+    left:auto;
+    top:auto;
+    width:100%;
+    text-align:center;
+    font-size:clamp(3rem,12vw,4.5rem);
     white-space:nowrap;
-    max-width:none;
-    overflow-wrap:normal;
+    line-height:.95;
+    margin-top:1rem;
+    z-index:3;
   }
 
   .hero .photo {
-    left:58%;
-    width:67vw;
+    position:relative;
+    left:auto;
+    bottom:auto;
+    transform:none;
+    width:min(75vw,340px);
     min-width:0;
-    bottom:3.7rem;
-  }
-
-  .hero .name {
-    left:58%;
-    bottom:1rem;
-    font-size:1rem !important;
-    letter-spacing:.17em !important;
+    aspect-ratio:3/4;
+    margin:0 auto;
+    flex:none;
+    z-index:2;
   }
 
   .hero .l {
-    left:5vw;
-    top:58%;
-    font-size:.65rem;
-    letter-spacing:.14em;
+    position:relative;
+    left:auto;
+    top:auto;
+    text-align:center;
+    font-size:.7rem;
+    letter-spacing:.18em;
+    line-height:1.7;
+    margin-top:.3rem;
+    z-index:3;
+  }
+
+  .hero .name {
+    position:relative;
+    left:auto;
+    bottom:auto;
+    transform:none;
+    text-align:center;
+    white-space:normal;
+    width:100%;
+    font-size:1rem !important;
+    letter-spacing:.2em !important;
+    margin-top:.3rem;
+    z-index:3;
   }
 
   .about h2 {
@@ -665,14 +696,16 @@ footer {
 
 @media(max-width:360px) {
 
-  .hero .photo {
-    left:61%;
-    width:70vw;
+  .hero {
+    height:700px;
   }
 
-  .hero .name {
-    left:61%;
-    font-size:.88rem !important;
+  .hero h1 {
+    font-size:clamp(2.7rem,11vw,3.5rem);
+  }
+
+  .hero .photo {
+    width:75vw;
   }
 
   .grid {
@@ -719,13 +752,13 @@ footer {
 
 <section class="hero" id="inicio">
 
-  <h1 class="disp">Portafolio</h1>
+  <h1 class="disp">Portfolio</h1>
 
   <div class="photo">
     <img class="ph" data-ph="Portada" alt="Foto de portada">
   </div>
 
-  <p class="sm l">Portafolio de<br>modelaje</p>
+  <p class="sm l">Portfolio de<br>modelaje</p>
 
   <p class="sm name">Malena Bagnera</p>
 
@@ -847,7 +880,7 @@ footer {
 </section>
 
 <footer class="sm">
-  <span>© 2026 Malena</span>
+  <span>©️ 2026 Malena</span>
   <a href="#inicio">Volver arriba ↑</a>
 </footer>
 
@@ -952,11 +985,10 @@ function build(box,list,label,cap) {
 
 }
 
+/* El resto del JavaScript se mantiene igual */
+
 build(document.querySelector('[data-set=ed]'),FOTOS.editorial,'Estudio',true);
-
 build(document.querySelector('[data-set=pa]'),FOTOS.pasarela,'Pasarela',true);
-
-/* AMPLIAR FOTOS */
 
 const lb=document.getElementById('lb');
 const lbi=lb.querySelector('img');
@@ -967,25 +999,19 @@ let sx=0;
 let sl=0;
 
 document.addEventListener('click',e=>{
-
   const f=e.target.closest('figure');
 
   if(f&&!moved) {
     lbi.src=f.querySelector('img').src;
     lb.classList.add('open');
-  }
-
-  else if(e.target.closest('#lb')) {
+  } else if(e.target.closest('#lb')) {
     lb.classList.remove('open');
   }
-
 });
 
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape') lb.classList.remove('open');
 });
-
-/* CARRUSEL */
 
 const tr=document.getElementById('track');
 const prog=document.getElementById('prog');
@@ -1004,76 +1030,49 @@ document.getElementById('next').onclick=()=>{
 };
 
 tr.addEventListener('pointerdown',e=>{
-
   if(e.pointerType!=='mouse') return;
-
   down=true;
   moved=false;
   sx=e.clientX;
   sl=tr.scrollLeft;
-
 });
 
 window.addEventListener('pointermove',e=>{
-
   if(!down) return;
-
   const d=e.clientX-sx;
-
   if(Math.abs(d)>5) {
     moved=true;
     tr.classList.add('drag');
   }
-
   tr.scrollLeft=sl-d;
-
 });
 
 window.addEventListener('pointerup',()=>{
-
   if(!down) return;
-
   down=false;
   tr.classList.remove('drag');
-
   setTimeout(()=>moved=false,0);
-
 });
 
 tr.addEventListener('scroll',()=>{
-
   const m=tr.scrollWidth-tr.clientWidth;
-
   prog.style.width=(m ? Math.max(20,20+80*tr.scrollLeft/m) : 100)+'%';
-
 });
 
-/* APARICIÓN AL DESPLAZARSE */
-
 if('IntersectionObserver' in window) {
-
   const io=new IntersectionObserver(es=>{
-
     es.forEach(e=>{
-
       if(e.isIntersecting) {
         e.target.classList.add('on');
         io.unobserve(e.target);
       }
-
     });
-
   },{threshold:.12});
 
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
 } else {
-
   document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
-
 }
-
-/* MENÚ HAMBURGUESA */
 
 const nav = document.querySelector('nav');
 const menuBtn = document.querySelector('.menu-toggle');
@@ -1081,12 +1080,8 @@ const menuLinks = document.querySelectorAll('#menu a');
 
 menuBtn.addEventListener('click', () => {
   const isOpen = nav.classList.toggle('menu-open');
-
   menuBtn.setAttribute('aria-expanded', isOpen);
-  menuBtn.setAttribute(
-    'aria-label',
-    isOpen ? 'Cerrar menú' : 'Abrir menú'
-  );
+  menuBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
 });
 
 menuLinks.forEach(link => {
